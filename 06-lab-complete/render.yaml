@@ -7,6 +7,8 @@ services:
     runtime: docker
     plan: free
     region: singapore
+    # Monorepo: bắt buộc trỏ vào 06-lab-complete — nếu không Render build Dockerfile Go ở root
+    rootDir: 06-lab-complete
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health
