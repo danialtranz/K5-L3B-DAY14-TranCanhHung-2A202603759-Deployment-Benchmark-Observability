@@ -2,9 +2,7 @@
 
 ## Public URL
 
-_(Chưa deploy — đang chờ REDIS_URL trên Render từ người làm bài)_
-
-`https://YOUR-SERVICE.onrender.com`
+`https://day14-agent-ev4i.onrender.com`
 
 ## Platform
 
@@ -15,8 +13,8 @@ Render (Blueprint từ `06-lab-complete/render.yaml`)
 Đặt biến rồi chạy 4 lệnh CP6:
 
 ```bash
-export BASE="https://YOUR-SERVICE.onrender.com"
-export AGENT_API_KEY="YOUR_KEY_FROM_RENDER_DASHBOARD"
+export BASE="https://day14-agent-ev4i.onrender.com"
+export AGENT_API_KEY="YOUR_KEY_FROM_RENDER_DASHBOARD"  # lấy từ Render Environment — không commit
 
 curl -sS -o /dev/null -w '%{http_code}\n' "$BASE/health"     # 200
 curl -sS -o /dev/null -w '%{http_code}\n' "$BASE/ready"      # 200
@@ -27,18 +25,27 @@ curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$BASE/ask" -H 'Content-Type: 
 ### Health Check
 
 ```bash
-curl https://YOUR-SERVICE.onrender.com/health
+curl https://day14-agent-ev4i.onrender.com/health
 # Expected: {"status": "ok"}
 ```
 
 ### API Test (with authentication)
 
 ```bash
-curl -X POST https://YOUR-SERVICE.onrender.com/ask \
+curl -X POST https://day14-agent-ev4i.onrender.com/ask \
   -H "X-API-Key: YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{"user_id": "test", "question": "Hello"}'
 ```
+
+### CP6 verification (2026-11-26)
+
+| Check | HTTP |
+|-------|------|
+| `GET /health` | 200 |
+| `GET /ready` | 200 |
+| `POST /ask` (no key) | 401 |
+| `POST /ask` (with key) | 200 |
 
 ## Environment Variables Set
 
@@ -52,10 +59,10 @@ curl -X POST https://YOUR-SERVICE.onrender.com/ask \
 
 ## Screenshots
 
-- [Deployment dashboard](screenshots/dashboard.png) — _sau khi deploy_
-- [Service running](screenshots/running.png) — _sau khi deploy_
-- [Test results](screenshots/test.png) — _sau khi deploy_
+- [Deployment dashboard](screenshots/dashboard.png)
+- [Service running](screenshots/running.png) — `GET /health` → `{"status":"ok"}`
+- [Test results](screenshots/test.png) — CP6: 200 / 200 / 401 / 200
 
 ## Ghi chú
 
-`render.yaml` đã khai báo web Docker + Redis. Khi bạn có `REDIS_URL` (hoặc deploy Blueprint xong và xác nhận Redis healthy), cập nhật URL thật vào file này và chụp 3 ảnh trên.
+Deploy Blueprint thành công: web `day14-agent` + Redis `day14-redis` (internal). CP6 curl đã pass. Còn việc: chụp 3 ảnh vào `screenshots/` (dashboard, running, test — che API key).

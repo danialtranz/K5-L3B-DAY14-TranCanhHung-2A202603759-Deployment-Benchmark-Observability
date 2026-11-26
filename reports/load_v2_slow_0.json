@@ -2,22 +2,23 @@
   "target": "http://localhost:8002",
   "concurrency": 20,
   "total_requests": 300,
-  "duration_s": 3.39,
-  "rps": 88.46,
-  "error_rate": 0.0,
+  "duration_s": 3.38,
+  "rps": 88.85,
+  "error_rate": 0.01,
   "status_codes": {
-    "200": 300
+    "200": 297,
+    "503": 3
   },
   "latency_ms": {
-    "min": 158.8,
-    "avg": 218.3,
-    "p50": 203.2,
-    "p90": 232.7,
-    "p95": 449.3,
-    "p99": 486.6,
-    "max": 508.9
+    "min": 160.4,
+    "avg": 218.0,
+    "p50": 204.3,
+    "p90": 232.9,
+    "p95": 433.8,
+    "p99": 475.4,
+    "max": 481.6
   },
-  "total_cost_usd": 0.010223,
+  "total_cost_usd": 0.010323,
   "slo": {
     "p95_ms": 500,
     "error_rate": 0.02,

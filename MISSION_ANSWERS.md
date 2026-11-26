@@ -92,8 +92,9 @@ POST http://localhost/ask (JSON) → 200 {"answer":"..."}
 ### Nền tảng chính: Render
 
 Deploy agent trong `06-lab-complete/` bằng Blueprint [`06-lab-complete/render.yaml`](06-lab-complete/render.yaml) (web Docker + Redis).  
-**URL public:** _(điền sau khi có REDIS_URL / deploy xong — xem DEPLOYMENT.md)_  
-**Screenshot:** `screenshots/dashboard.png`, `running.png`, `test.png` _(sau deploy)_
+**URL public:** https://day14-agent-ev4i.onrender.com  
+**Screenshot:** `screenshots/dashboard.png`, `running.png`, `test.png` _(chụp dashboard Render + kết quả curl CP6 — che API key)_  
+**Tự kiểm CP6:** `/health` 200, `/ready` 200, `/ask` không key 401, `/ask` có key 200.
 
 ### So sánh `railway.toml` vs `render.yaml`
 
@@ -237,5 +238,7 @@ Image đo được khoảng **69 MB** (&lt; 500 MB). Code nằm trong `06-lab-co
 | 2 | Implement TODO Part 6 theo hợp đồng README | Code `app/*`, Dockerfile multi-stage, compose, render.yaml | Chạy `check_production_ready.py` → PASS 12/12 (Linux container + Redis) |
 | 3 | Chạy Part 1/2/4/5 lấy output thật | Hướng dẫn lệnh + lưu ý K5 (query param, `-p`, JWT student/demo123) | Tự chạy curl/docker/compose; dán số đo image và output 401/200/429 |
 | 4 | Part 7 load/eval/observability | Lệnh CP7/CP8 trong CHECKPOINTS | Chạy load_test/eval/Locust; điền BENCHMARK_REPORT từ JSON/CSV thật |
+| 5 | Deploy Render + REDIS_URL / Blueprint | Hướng dẫn Internal Redis, rootDir, Associate services | Deploy `day14-agent-ev4i.onrender.com`; CP6 curl 200/200/401/200 |
+| 6 | Chạy lại CP7 + CP8 full | Load/eval UTF-8 fix, Locust scale_1/3, chaos alerts | Quality gate PASS; cập nhật screenshots + BENCHMARK_REPORT |
 
 Không bịa số đo. Secret/token đã che trong bài.
